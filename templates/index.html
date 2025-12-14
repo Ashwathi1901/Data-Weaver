@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mashup Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="glass-card">
+            <h1>🌟 Data Mashup Dashboard</h1>
+            <p>Discovering hidden correlations between unrelated datasets</p>
+        </header>
+
+        <nav class="mashup-selector glass-card">
+            <h3>Choose Your Data Mashup:</h3>
+            <div class="button-group">
+                <button class="mashup-btn active" data-mashup="weather-food">
+                    🌤️ Weather vs 🍕 Food Delivery
+                </button>
+                <button class="mashup-btn" data-mashup="moon-food">
+                    🌙 Moon Phases vs 🍕 Food Delivery
+                </button>
+            </div>
+        </nav>
+
+        <div class="dashboard-grid">
+            <!-- Correlation Overview -->
+            <div class="correlation-card glass-card">
+                <h3>📊 Correlation Analysis</h3>
+                <div class="correlation-display">
+                    <div class="correlation-value" id="correlation-value">
+                        <span class="correlation-number">0.00</span>
+                        <span class="correlation-label">Correlation</span>
+                    </div>
+                    <div class="correlation-strength" id="correlation-strength">
+                        No correlation
+                    </div>
+                </div>
+                <div class="insight-text" id="insight-text">
+                    Select a mashup to see correlations and insights...
+                </div>
+            </div>
+
+            <!-- Dataset 1 Chart -->
+            <div class="chart-card glass-card">
+                <h3 id="chart1-title">📈 Dataset 1</h3>
+                <div class="chart-container">
+                    <canvas id="chart1"></canvas>
+                </div>
+                <div class="loading" id="loading1">Loading data...</div>
+            </div>
+
+            <!-- Dataset 2 Chart -->
+            <div class="chart-card glass-card">
+                <h3 id="chart2-title">📈 Dataset 2</h3>
+                <div class="chart-container">
+                    <canvas id="chart2"></canvas>
+                </div>
+                <div class="loading" id="loading2">Loading data...</div>
+            </div>
+
+            <!-- Combined Analysis -->
+            <div class="combined-card glass-card">
+                <h3>🔗 Combined Analysis</h3>
+                <div class="chart-container">
+                    <canvas id="combined-chart"></canvas>
+                </div>
+                <div class="loading" id="loading-combined">Loading analysis...</div>
+            </div>
+        </div>
+
+        <footer class="glass-card">
+            <div class="more-mashups-section">
+                <button class="more-mashups-btn" id="moreMashupsBtn">
+                    🎲 Wanna try some other mashes?
+                </button>
+                
+                <div class="additional-mashups" id="additionalMashups">
+                    <h4>🌟 More Data Combinations:</h4>
+                    <div class="additional-button-group">
+                        <button class="mashup-btn" data-mashup="weather-moon">
+                            🌤️ Weather vs 🌙 Moon Phases
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
